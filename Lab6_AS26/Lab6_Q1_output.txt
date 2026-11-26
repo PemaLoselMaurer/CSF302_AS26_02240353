@@ -1,0 +1,24 @@
+Q1.4  Optimal revenue for n = 1..10 (all three methods)
+  n  naive   memo  bottom-up  pieces
+  1      1      1          1  [1]
+  2      5      5          5  [2]
+  3      8      8          8  [3]
+  4     10     10         10  [2, 2]
+  5     13     13         13  [2, 3]
+  6     17     17         17  [6]
+  7     18     18         18  [1, 6]
+  8     22     22         22  [2, 6]
+  9     25     25         25  [3, 6]
+ 10     30     30         30  [10]
+All methods agree and the pieces add up to the revenue: True
+
+Q1.5  Calls and time (median of 3 runs), p[i] = 3i for i > 10
+  n  revenue |  naive calls        2^n    naive s | memo calls     memo s | b-up calls  b-up loop     b-up s
+  5       13 |           32         32   0.000008 |         16   0.000003 |          0         15   0.000002
+ 10       30 |         1024       1024   0.000214 |         56   0.000012 |          0         55   0.000006
+ 15       45 |        32768      32768   0.007302 |        121   0.000020 |          0        120   0.000011
+ 20       60 |      1048576    1048576   0.240503 |        211   0.000035 |          0        210   0.000016
+ 25       75 |     33554432   33554432   7.367616 |        326   0.000052 |          0        325   0.000025
+  (bottom-up makes no recursive calls; 'b-up loop' = inner-loop iterations = n(n+1)/2)
+Saved plot: rod_cutting_353.png
+

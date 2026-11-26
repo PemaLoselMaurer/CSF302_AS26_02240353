@@ -1,0 +1,37 @@
+A3. Naive vs binary vs bitwise vs built-in pow (check only)
+           a      b            m        naive       binary      bitwise          pow  ok
+           2     10         1000           24           24           24           24  yes
+           3    200           13            9            9            9            9  yes
+           7      0            5            1            1            1            1  yes
+          -5      3            7            1            1            1            1  yes
+          10     25            1            0            0            0            0  yes
+   123456789    999   1000000007    278066246    278066246    278066246    278066246  yes
+           0      0            9            1            1            1            1  yes
+           0      5            9            0            0            0            0  yes
+   103745274    363    405050149     37173331     37173331     37173331     37173331  yes
+   858029316   2971     95295842      1380314      1380314      1380314      1380314  yes
+   636818999   2038    432295964    308849845    308849845    308849845    308849845  yes
+   589159689    428    805100816    290937297    290937297    290937297    290937297  yes
+   617451144   1955    411776599      1587215      1587215      1587215      1587215  yes
+   572570306   2766    383211643    288004578    288004578    288004578    288004578  yes
+   819411683   2398    223546594     96592505     96592505     96592505     96592505  yes
+   528229672   1293     90418582     72413616     72413616     72413616     72413616  yes
+All printed cases + 2000 extra random cases agree: True
+
+A5. Input validation
+  b = 0            : 5^0 mod 7 = 1, 5^0 mod 1 = 0
+  negative base    : (-3)^3 mod 7 = 1 (reduced -3 -> 4, 4^3 = 64 = 1 mod 7)
+  negative exponent: ValueError -> exponent b must be non-negative
+  modulus m = 0    : ValueError -> modulus m must be >= 1
+  modulus m = -4   : ValueError -> modulus m must be >= 1
+
+A6. Timing (median of 3 runs, a and m fixed)
+        b    naive (s)   binary (s)  bitwise (s)  naive mults  binary mults   speed-up
+       10     0.000001     0.000001     0.000001           10             6         1x
+      100     0.000004     0.000001     0.000001          100            10         4x
+     1000     0.000040     0.000001     0.000001         1000            16        32x
+    10000     0.000393     0.000002     0.000002        10000            19       226x
+   100000     0.003888     0.000002     0.000002       100000            23      2161x
+  1000000     0.039635     0.000003     0.000003      1000000            27     15703x
+Saved plot: modexp_timing_353.png
+

@@ -1,0 +1,65 @@
+Correctness check against sorted() on small inputs
+  all 4 variants correct on 500 random small arrays + 4 large inputs: True
+
+Benchmark: median time of 3 runs, mean comparisons
+  done  random n=1000
+  done  random n=2000
+  done  random n=4000
+  done  random n=8000
+  done  random n=16000
+  done  sorted n=1000
+  done  sorted n=2000
+  done  sorted n=4000
+  done  sorted n=8000
+  done  sorted n=16000
+  done reverse n=1000
+  done reverse n=2000
+  done reverse n=4000
+  done reverse n=8000
+  done reverse n=16000
+  done   dupes n=1000
+  done   dupes n=2000
+  done   dupes n=4000
+  done   dupes n=8000
+  done   dupes n=16000
+
+Input: RANDOM
+     n |    Lomuto cmp     Hoare cmp    Random cmp     3-way cmp |   Lomuto s    Hoare s   Random s    3-way s
+  1000 |         11680         14746         11248         17207 |     0.0007     0.0008     0.0009     0.0014
+  2000 |         24024         35923         22986         37589 |     0.0015     0.0020     0.0021     0.0030
+  4000 |         54996         72623         54438         88405 |     0.0035     0.0045     0.0052     0.0071
+  8000 |        123432        167373        134929        191130 |     0.0073     0.0087     0.0094     0.0145
+ 16000 |        268972        349876        261688        398973 |     0.0150     0.0193     0.0216     0.0309
+
+Input: SORTED
+     n |    Lomuto cmp     Hoare cmp    Random cmp     3-way cmp |   Lomuto s    Hoare s   Random s    3-way s
+  1000 |        499500        501498         10288         18496 |     0.0287     0.0175     0.0009     0.0013
+  2000 |       1999000       2002998         25189         40986 |     0.1133     0.0699     0.0019     0.0028
+  4000 |       7998000       8005998         55259         92703 |     0.4632     0.2823     0.0040     0.0063
+  8000 |      31996000      32011998        123493        199574 |     1.8899     1.1394     0.0088     0.0143
+ 16000 |     127992000     128023998        275267        434789 |     7.5122     4.5405     0.0178     0.0288
+
+Input: REVERSE
+     n |    Lomuto cmp     Hoare cmp    Random cmp     3-way cmp |   Lomuto s    Hoare s   Random s    3-way s
+  1000 |        499500        501998         11667         17273 |     0.0198     0.0175     0.0010     0.0013
+  2000 |       1999000       2003998         25705         40775 |     0.0783     0.0702     0.0024     0.0033
+  4000 |       7998000       8007998         57689         88296 |     0.3238     0.2936     0.0043     0.0062
+  8000 |      31996000      32015998        120034        196271 |     1.2769     1.1339     0.0092     0.0141
+ 16000 |     127992000     128031998        264357        409074 |     5.1547     4.5695     0.0186     0.0281
+
+Input: DUPES
+     n |    Lomuto cmp     Hoare cmp    Random cmp     3-way cmp |   Lomuto s    Hoare s   Random s    3-way s
+  1000 |         54381         13290         55225          6808 |     0.0035     0.0007     0.0037     0.0004
+  2000 |        206417         27109        209714         11078 |     0.0119     0.0016     0.0130     0.0006
+  4000 |        810249         58746        814251         20192 |     0.0471     0.0036     0.0497     0.0009
+  8000 |       3225206        126833       3225140         52186 |     0.1905     0.0079     0.1914     0.0027
+ 16000 |      12860388        264387      12850770         77982 |     0.7709     0.0158     0.7617     0.0041
+
+Comparisons / (n log2 n) at n = 16000  (~1.4 is good, large = quadratic)
+   input    Lomuto     Hoare    Random     3-way
+  random      1.20      1.57      1.17      1.79
+  sorted    572.79    572.94      1.23      1.95
+ reverse    572.79    572.97      1.18      1.83
+   dupes     57.55      1.18     57.51      0.35
+
+Saved plot: quicksort_variants_353.png

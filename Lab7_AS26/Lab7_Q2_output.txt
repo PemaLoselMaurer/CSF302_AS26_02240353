@@ -1,0 +1,111 @@
+===== english_353.txt: 2079 characters, 45 distinct =====
+    char   freq bits  code
+     ' '    356    3  111
+       e    193    3  000
+       t    155    4  1011
+       a    132    4  1001
+       i    121    4  1000
+       o    120    4  0111
+       s    110    4  0101
+       n    105    4  0100
+       h     94    4  0010
+       r     90    5  11011
+       l     87    5  11001
+       c     54    5  01100
+       m     51    5  00111
+       d     49    5  00110
+       u     43    6  110100
+       p     40    6  110001
+       y     39    6  110000
+       w     38    6  101011
+       g     36    6  101010
+       f     30    6  011011
+       b     28    6  011010
+       .     17    7  1010011
+       ,     16    7  1010001
+       v     14    7  1010000
+       k     13    8  11010110
+      \n      9    8  11010100
+       T      6    9  110101110
+       x      5    9  110101010
+       R      4   10  1101011111
+       q      4    9  101001000
+       I      3   10  1101010111
+       :      2   11  11010111101
+       A      2   10  1010010010
+       z      2   10  1010010011
+       '      1   11  10100101000
+       B      1   11  10100101001
+       C      1   11  10100101010
+       D      1   11  10100101011
+       G      1   11  10100101100
+       H      1   11  10100101101
+       M      1   11  10100101110
+       N      1   11  10100101111
+       P      1   11  11010101100
+       Q      1   11  11010101101
+       S      1   11  11010111100
+  prefix-free code: True
+  first 64 encoded bits: 1101011100010000111101001010100111110011100100010101000011101110
+  decoded text == original: True
+  8-bit fixed : 16632 bits
+  Huffman     : 9067 bits (+ code table, not counted)
+  average     : 4.361 bits/char (entropy 4.321, fixed-length minimum 6)
+  ratio Huffman/fixed = 0.545  -> saves 45.5 %
+
+===== dna_353.txt: 6100 characters, 5 distinct =====
+    char   freq bits  code
+       A   2426    1  0
+       T   2410    2  11
+       C    586    3  100
+       G    578    4  1011
+      \n    100    4  1010
+  prefix-free code: True
+  first 64 encoded bits: 0011101110001011011111100001101111111000111001101111101110111000
+  decoded text == original: True
+  8-bit fixed : 48800 bits
+  Huffman     : 11716 bits (+ code table, not counted)
+  average     : 1.921 bits/char (entropy 1.802, fixed-length minimum 3)
+  ratio Huffman/fixed = 0.240  -> saves 76.0 %
+
+===== Lab7_Q1_ActivityKnapsack.py: 12962 characters, 80 distinct =====
+    char   freq bits  code
+     ' '   2870    2  01
+       3    803    4  1001
+       e    598    4  0000
+       t    596    5  11111
+       =    505    5  11101
+       -    482    5  11010
+       i    482    5  11011
+       a    481    5  11001
+       _    470    5  11000
+       s    423    5  10100
+       5    407    5  10001
+       n    390    5  00111
+       r    385    5  00110
+      \n    302    5  00010
+       o    292    6  111101
+       )    230    6  101110
+       c    230    6  101111
+       (    229    6  101101
+       l    212    6  101010
+       f    190    6  100000
+       ,    172    6  001011
+       m    162    6  001001
+       p    160    6  001000
+       d    154    6  000110
+       h    123    7  1110010
+  ... 55 rarer symbols not shown
+  prefix-free code: True
+  first 64 encoded bits: 1011001001111011110111101111011110111101111011110111101111011110
+  decoded text == original: True
+  8-bit fixed : 103696 bits
+  Huffman     : 61902 bits (+ code table, not counted)
+  average     : 4.776 bits/char (entropy 4.751, fixed-length minimum 7)
+  ratio Huffman/fixed = 0.597  -> saves 40.3 %
+
+Summary
+file                             chars  symbols  8-bit bits  Huffman bits  bits/char  entropy  ratio   ok
+english_353.txt                   2079       45       16632          9067      4.361    4.321  0.545 True
+dna_353.txt                       6100        5       48800         11716      1.921    1.802  0.240 True
+Lab7_Q1_ActivityKnapsack.py      12962       80      103696         61902      4.776    4.751  0.597 True

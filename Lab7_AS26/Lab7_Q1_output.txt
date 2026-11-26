@@ -1,0 +1,32 @@
+Q1.1 Enter activities as 'start finish' (one pair per line).
+     Press Enter on an empty line to finish (empty first line = use the CLRS example).
+  activity:   activity:   activity:   activity:   activity:   activity:   activity:   activity:   activity:   activity:   activity:   activity:   input (11 activities): [(1, 4), (3, 5), (0, 6), (5, 7), (3, 9), (5, 9), (6, 10), (8, 11), (8, 12), (2, 14), (12, 16)]
+  earliest-finish selection (4): [(1, 4), (5, 7), (8, 11), (12, 16)]
+  earliest-start  selection (3): [(0, 6), (6, 10), (12, 16)]
+  shortest-dur.   selection (4): [(3, 5), (5, 7), (8, 11), (12, 16)]
+  brute-force maximum: 4
+
+Q1.2 Random testing: inputs where the other rules lose to earliest finish
+  earliest start fails on [(1, 7), (3, 4), (5, 6)]
+     earliest start picks 1: [(1, 7)]
+     earliest finish picks 2: [(3, 4), (5, 6)]
+  shortest duration fails on [(6, 9), (8, 10), (9, 11)]
+     shortest duration picks 1: [(8, 10)]
+     earliest finish picks 2: [(6, 9), (9, 11)]
+  (6000 random inputs tried; earliest finish matched brute force on every input with n <= 6: True)
+
+Q1.3 Fractional knapsack, items (value, weight) = [(60, 10), (100, 20), (120, 30)] W = 50
+     item 1: ratio 6.0, take 1.000 -> value 60.0
+     item 2: ratio 5.0, take 1.000 -> value 100.0
+     item 3: ratio 4.0, take 0.667 -> value 80.0
+  total value = 240.0   (CLRS answer: 240)
+
+Q1.4 0/1 knapsack: ratio greedy vs DP on random inputs
+  DP checked against brute force on 500 inputs: True
+  4890 random inputs (2-12 items, values 1-100, weights 1-50)
+  greedy optimal in 3771 cases (77.1 %), mean greedy/optimal = 0.9792
+  WORST greedy/optimal ratio found = 0.2025
+     items (value, weight) = [(41, 48), (79, 39), (16, 4)], W = 39
+     greedy value = 16, DP optimal = 79
+  constructed bad case [(2, 1), (100, 100)], W = 100: greedy 2, optimal 100 -> ratio 0.02
+

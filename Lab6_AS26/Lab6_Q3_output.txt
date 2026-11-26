@@ -1,0 +1,54 @@
+Q3.1  LCS table for X = ABCBDAB, Y = BDCABA
+          B   D   C   A   B   A
+      0   0   0   0   0   0   0 
+  A   0  ^0  ^0  ^0  \1  <1  \1 
+  B   0  \1  <1  <1  ^1  \2  <2 
+  C   0  ^1  ^1  \2  <2  ^2  ^2 
+  B   0  \1  ^1  ^2  ^2  \3  <3 
+  D   0  ^1  \2  ^2  ^2  ^3  ^3 
+  A   0  ^1  ^2  ^2  \3  ^3  \4 
+  B   0  \1  ^2  ^2  ^3  \4  ^4 
+
+Q3.2  LCS length = 4, one LCS = BCBA
+Q3.3  two-row length = 4
+
+Q3.4  DP vs brute force (random strings over A-D, median of 3)
+ len  LCS  brute  2-row     DP (s)  brute (s)  subseqs    ratio
+   5    3      3      3   0.000005     0.0000       32       5x
+   6    2      2      2   0.000007     0.0001       64       8x
+   7    3      3      3   0.000009     0.0001      128      15x
+   8    4      4      4   0.000010     0.0002      256      23x
+   9    6      6      6   0.000011     0.0004      512      37x
+  10    6      6      6   0.000014     0.0012     1024      83x
+  11    6      6      6   0.000016     0.0028     2048     177x
+  12    6      6      6   0.000019     0.0050     4096     259x
+  13    7      7      7   0.000022     0.0101     8192     460x
+  14    7      7      7   0.000023     0.0234    16384    1006x
+  15    8      8      8   0.000027     0.0445    32768    1660x
+  16   10     10     10   0.000031     0.0760    65536    2430x
+  17    9      9      9   0.000035     0.1911   131072    5477x
+  18   11     11     11   0.000038     0.3415   262144    9020x
+DP, two-row and brute force give the same length every time: True
+Saved plot: lcs_dp_vs_brute_353.png
+
+Q3.5  diff diff_old_353.txt -> diff_new_353.txt
+      ('  ' unchanged = in LCS, '- ' removed, '+ ' added)
+     def binary_search(arr, key):
+   +     """Return the index of key in sorted arr, or -1."""
+         low = 0
+   -     high = len(arr)
+   -     while low < high:
+   +     high = len(arr) - 1
+   +     while low <= high:
+             mid = (low + high) // 2
+             if arr[mid] == key:
+                 return mid
+             elif arr[mid] < key:
+   -             low = mid
+   +             low = mid + 1
+             else:
+   -             high = mid
+   +             high = mid - 1
+         return -1
+  12 old lines, 13 new lines, 8 unchanged (LCS), 4 removed, 5 added
+

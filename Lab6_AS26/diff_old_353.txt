@@ -1,0 +1,12 @@
+def binary_search(arr, key):
+    low = 0
+    high = len(arr)
+    while low < high:
+        mid = (low + high) // 2
+        if arr[mid] == key:
+            return mid
+        elif arr[mid] < key:
+            low = mid
+        else:
+            high = mid
+    return -1

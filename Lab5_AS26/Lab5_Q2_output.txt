@@ -1,0 +1,25 @@
+Correctness check against sorted()
+  counting, radix-10, radix-256, merge sort all correct: True
+
+Q2.7 Stability check: sort (key, original index) pairs by key only
+  input : [(0, 0), (2, 1), (0, 2), (2, 3), (4, 4), (1, 5), (3, 6), (2, 7), (2, 8), (1, 9), (4, 10), (2, 11), (2, 12), (0, 13), (5, 14)]
+  output: [(0, 0), (0, 2), (0, 13), (1, 5), (1, 9), (2, 1), (2, 3), (2, 7), (2, 8), (2, 11), (2, 12), (3, 6), (4, 4), (4, 10), (5, 14)]
+  equal keys keep original index order (15 pairs + 100 000 pairs): True
+
+Q2.3/Q2.4  n = 100000 fixed, vary k (median of 3, seconds)
+         k   counting    radix10   radix256      merge
+        10     0.0103     0.0340     0.0175     0.1654
+      1000     0.0098     0.0717     0.0382     0.1835
+    100000     0.0185     0.0965     0.0615     0.1869
+  10000000     0.5796     0.1421     0.0579     0.1822
+
+Q2.5  k = 10^9 fixed, vary n (median of 3, seconds)
+  (counting sort would need a 10^9-entry count array ~ 8 GB: not run)
+         n    radix10   radix256      merge  r10/n us  r256/n us  merge/(n lg n) ns
+     10000     0.0145     0.0071     0.0141     1.453      0.705              106.4
+     30000     0.0447     0.0201     0.0462     1.491      0.669              103.5
+    100000     0.1690     0.0780     0.1807     1.690      0.780              108.8
+    300000     0.6284     0.2977     0.6171     2.095      0.992              113.1
+   1000000     2.8748     1.2532     2.3896     2.875      1.253              119.9
+
+Saved plot: linear_sorts_353.png

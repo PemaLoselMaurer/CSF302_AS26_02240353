@@ -1,0 +1,45 @@
+Q3.3 Verification: brute force vs merge-sort counter
+     n      brute      merge  max n(n-1)/2  equal
+     0          0          0             0  True
+     1          0          0             0  True
+     2          0          0             1  True
+     5          8          8            10  True
+    10         23         23            45  True
+    50        564        564          1225  True
+   100       2820       2820          4950  True
+   500      56706      56706        124750  True
+  1000     245013     245013        499500  True
+  2000    1010905    1010905       1999000  True
+All above + 300 random arrays (n <= 2000, incl. duplicates) + sorted/reversed agree: True
+
+Q3.4 Timing (median of 3 runs; brute force dropped after a run > 60 s)
+        n   brute (s)   merge (s)     inversions  brute/n^2 ns  merge/(n lg n) ns
+     1000      0.0144      0.0011         255810          14.4              105.8
+     2000      0.0558      0.0024         992901          13.9              109.0
+     5000      0.3497      0.0068        6249768          14.0              110.6
+    10000      1.3851      0.0141       24763568          13.9              106.0
+    20000      5.5967      0.0307      100176606          14.0              107.6
+    50000     36.2674      0.0878      624725859          14.5              112.5
+   100000      > 60 s      0.1684     2496513255             -              101.4
+   200000     skipped      0.3597    10003252001             -              102.1
+   500000     skipped      0.9809    62536094818             -              103.6
+  1000000     skipped      2.1862   249992139953             -              109.7
+Saved plot: inversions_timing_353.png
+
+Q3.5 Kendall tau distance between two users' movie rankings
+   1. Inception
+   2. Parasite
+   3. Interstellar
+   4. Spirited Away
+   5. The Dark Knight
+   6. Coco
+   7. Whiplash
+   8. Up
+   9. Joker
+  10. Titanic
+User 1 ranking (10 movie numbers, best first, space separated): User 2 ranking (10 movie numbers, best first, space separated):   User 1: Inception > Parasite > Interstellar > Spirited Away > The Dark Knight > Coco > Whiplash > Up > Joker > Titanic
+  User 2: Interstellar > Inception > Parasite > The Dark Knight > Spirited Away > Whiplash > Coco > Titanic > Joker > Up
+  Kendall tau distance = 7 discordant pairs out of 45 (brute-force check: 7)
+  normalised distance  = 0.156   (0 = identical, 1 = exact reverse)
+  Kendall tau coefficient = 1 - 2*d/45 = 0.689
+

@@ -1,0 +1,67 @@
+Test 1 (CLRS): p = <30, 35, 15, 5, 10, 20, 25>  (6 matrices)
+  DP optimal cost      : 15125
+  optimal parenthesis  : ((A1(A2A3))((A4A5)A6))
+  brute-force cost     : 15125   (((A1(A2A3))((A4A5)A6)))   match: True
+  left-to-right cost   : 40500   (((((A1A2)A3)A4)A5)A6)
+  left-to-right / opt  : 2.68x
+  time DP 15.7 us, brute force 61.5 us
+
+Test 2: p = <5, 4, 6, 2, 7>  (4 matrices)
+  DP optimal cost      : 158
+  optimal parenthesis  : ((A1(A2A3))A4)
+  brute-force cost     : 158   (((A1(A2A3))A4))   match: True
+  left-to-right cost   : 250   (((A1A2)A3)A4)
+  left-to-right / opt  : 1.58x
+  time DP 6.3 us, brute force 7.3 us
+
+Random 1: p = <7, 26, 53, 48>  (3 matrices)
+  DP optimal cost      : 27454
+  optimal parenthesis  : ((A1A2)A3)
+  brute-force cost     : 27454   (((A1A2)A3))   match: True
+  left-to-right cost   : 27454   ((A1A2)A3)
+  left-to-right / opt  : 1.00x
+  time DP 3.3 us, brute force 2.7 us
+
+Random 2: p = <40, 33, 27, 37>  (3 matrices)
+  DP optimal cost      : 75600
+  optimal parenthesis  : ((A1A2)A3)
+  brute-force cost     : 75600   (((A1A2)A3))   match: True
+  left-to-right cost   : 75600   ((A1A2)A3)
+  left-to-right / opt  : 1.00x
+  time DP 2.7 us, brute force 2.5 us
+
+Random 3: p = <49, 38, 32, 26>  (3 matrices)
+  DP optimal cost      : 80028
+  optimal parenthesis  : (A1(A2A3))
+  brute-force cost     : 80028   ((A1(A2A3)))   match: True
+  left-to-right cost   : 100352   ((A1A2)A3)
+  left-to-right / opt  : 1.25x
+  time DP 2.5 us, brute force 2.2 us
+
+Random 4: p = <45, 24, 50, 39, 15, 33, 22, 7>  (7 matrices)
+  DP optimal cost      : 42252
+  optimal parenthesis  : (A1(A2(A3(A4(A5(A6A7))))))
+  brute-force cost     : 42252   ((A1(A2(A3(A4(A5(A6A7)))))))   match: True
+  left-to-right cost   : 229950   ((((((A1A2)A3)A4)A5)A6)A7)
+  left-to-right / opt  : 5.44x
+  time DP 14.4 us, brute force 168.0 us
+
+Random 5: p = <3, 24, 41, 50, 59, 26>  (5 matrices)
+  DP optimal cost      : 22554
+  optimal parenthesis  : ((((A1A2)A3)A4)A5)
+  brute-force cost     : 22554   (((((A1A2)A3)A4)A5))   match: True
+  left-to-right cost   : 22554   ((((A1A2)A3)A4)A5)
+  left-to-right / opt  : 1.00x
+  time DP 7.3 us, brute force 19.6 us
+
+Summary
+test           #mat   optimal  left->right  ratio  brute ok
+Test 1 (CLRS)     6     15125        40500   2.68      True
+Test 2            4       158          250   1.58      True
+Random 1          3     27454        27454   1.00      True
+Random 2          3     75600        75600   1.00      True
+Random 3          3     80028       100352   1.25      True
+Random 4          7     42252       229950   5.44      True
+Random 5          5     22554        22554   1.00      True
+
+Extra check: DP == brute force on 200 more random chains of 1..8 matrices: True

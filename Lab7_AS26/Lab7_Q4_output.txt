@@ -1,0 +1,44 @@
+Q4.1 Randomized quickselect vs sort-then-index
+  correct on 500 small random arrays (with duplicates): True
+  k = n // 2 (median), median of 3 runs, seconds
+        n  quickselect  merge sort+idx  speed-up  sorted()+idx (ref)  qs/n ns  ms/(n lg n) ns  same answer
+    10000       0.0010          0.0139     14.5x              0.0008     95.4           104.4  True
+    30000       0.0027          0.0463     17.4x              0.0029     88.6           103.7  True
+   100000       0.0132          0.2015     15.3x              0.0113    132.1           121.3  True
+   300000       0.0526          0.6429     12.2x              0.0456    175.5           117.8  True
+  1000000       0.1707          2.3324     13.7x              0.1624    170.7           117.0  True
+Saved plot: quickselect_353.png
+
+Q4.2 Miller-Rabin (20 rounds) vs trial division on 20 random 12-digit numbers
+     (10 uniformly random + 10 random primes, so both answers occur)
+              n  trial div   factor   time (s)  Miller-Rabin   time (s)  agree
+   303050949081  composite        3   0.000002     composite   0.000002   True
+   672675857875  composite        5   0.000001     composite   0.000000   True
+   717825188652  composite        2   0.000000     composite   0.000000   True
+   554523565108  composite        2   0.000000     composite   0.000000   True
+   492313944646  composite        2   0.000000     composite   0.000000   True
+   196361681749  composite    29633   0.000811     composite   0.000020   True
+   886727181083  composite    19699   0.000515     composite   0.000008   True
+   464590240678  composite        2   0.000000     composite   0.000000   True
+   507759251433  composite        3   0.000000     composite   0.000000   True
+   351098316592  composite        2   0.000000     composite   0.000000   True
+   813732343637      prime        -   0.024898         prime   0.000146   True
+   216065739151      prime        -   0.012955         prime   0.000130   True
+   836490498937      prime        -   0.025563         prime   0.000138   True
+   149865259763      prime        -   0.011425         prime   0.000128   True
+   116707503683      prime        -   0.009259         prime   0.000112   True
+   625189424147      prime        -   0.021546         prime   0.000107   True
+   727604117831      prime        -   0.023324         prime   0.000114   True
+   787277290259      prime        -   0.024083         prime   0.000123   True
+   285061482479      prime        -   0.014454         prime   0.000125   True
+   667882376003      prime        -   0.022181         prime   0.000122   True
+  total time: trial division 0.1910 s, Miller-Rabin 0.0013 s
+  all 20 answers agree: True
+  extra check n = 1..19999: Miller-Rabin == trial division: True
+
+Q4.3 Miller-Rabin, 1 round, on Carmichael number 561 = 3 * 11 * 17, 1000 runs
+  answered 'prime' 21 times out of 1000 (2.1 %)
+  exact count: 8 of the 558 bases in [2, 559] are strong liars [50, 101, 103, 256, 305, 458, 460, 511]
+  -> theoretical error rate 1.43 % per round
+  for comparison, the Fermat test a^(n-1) = 1 is fooled by 318 of those bases (57.0 %)
+

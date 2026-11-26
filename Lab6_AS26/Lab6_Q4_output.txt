@@ -1,0 +1,48 @@
+Optimal BST for k1..k5
+  p = [0.15, 0.1, 0.05, 0.1, 0.2]
+  q = [0.05, 0.1, 0.05, 0.05, 0.05, 0.1]
+
+e[i][j] (expected cost), rows i = 1..6, columns j = 0..5
+   0.05  0.45  0.90  1.25  1.75  2.75
+         0.10  0.40  0.70  1.20  2.00
+               0.05  0.25  0.60  1.30
+                     0.05  0.30  0.90
+                           0.05  0.50
+                                 0.10
+
+root[i][j], rows i = 1..5, columns j = 1..5
+    1   1   2   2   2
+        2   2   2   4
+            3   4   5
+                4   5
+                    5
+
+Minimum expected search cost e[1][5] = 2.75  (expected 2.75)
+Recomputed from the tree as sum(depth+1)*prob = 2.75
+Brute force over every possible tree         = 2.75
+
+Structure of the optimal tree:
+  k2 is the root
+  k1 is the left child of k2
+  d0 is the left child of k1
+  d1 is the right child of k1
+  k5 is the right child of k2
+  k4 is the left child of k5
+  k3 is the left child of k4
+  d2 is the left child of k3
+  d3 is the right child of k3
+  d4 is the right child of k4
+  d5 is the right child of k5
+
+Sideways drawing (root on the left, right subtree above):
+                / d5
+          / k5
+                      / d4
+                \ k4
+                            / d3
+                      \ k3
+                            \ d2
+    k2
+                / d1
+          \ k1
+                \ d0
